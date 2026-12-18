@@ -27,7 +27,7 @@ export interface Teacher {
   password: string; // login credential
   subject: string; // e.g. "Maths"
   grades: number[]; // e.g. [6, 7, 8, 9, 10, 11]
-  sharePercentage: number; // e.g. 70 means 70% share of total paid fees
+  sharePercentage: number; // e.g. 80 means 80% share of total paid fees (20% institute cut)
   teachesOlRevision?: boolean;
   status: 'Active' | 'Inactive';
   joinedDate: string;
@@ -123,10 +123,10 @@ const initialStudents: Student[] = [
 ];
 
 const initialTeachers: Teacher[] = [
-  { id: 'tr-1', name: 'Prof. Charles Xavier', email: 'charles.x@winturn.edu', phone: '+94 71 111 2222', username: 'charles.x', password: 'charles123', subject: 'Maths', grades: [6, 7, 8, 9, 10, 11], sharePercentage: 85, status: 'Active', joinedDate: '2025-08-20' },
-  { id: 'tr-2', name: 'Dr. Sarah Connor', email: 'sarah.connor@winturn.edu', phone: '+94 71 222 3333', username: 'sarah.c', password: 'sarah123', subject: 'Science', grades: [6, 7, 8, 9, 10, 11], sharePercentage: 85, status: 'Active', joinedDate: '2025-08-15' },
-  { id: 'tr-3', name: 'Prof. Bruce Banner', email: 'bruce.banner@winturn.edu', phone: '+94 71 333 4444', username: 'bruce.b', password: 'bruce123', subject: 'English', grades: [6, 7, 8, 9, 10, 11], sharePercentage: 85, status: 'Active', joinedDate: '2025-11-15' },
-  { id: 'tr-4', name: 'Dr. Bruce Wayne', email: 'bruce.wayne@winturn.edu', phone: '+94 71 444 5555', username: 'bruce.w', password: 'batman123', subject: 'ICT', grades: [9, 10, 11], sharePercentage: 85, status: 'Active', joinedDate: '2025-12-01' }
+  { id: 'tr-1', name: 'Prof. Charles Xavier', email: 'charles.x@winturn.edu', phone: '+94 71 111 2222', username: 'charles.x', password: 'charles123', subject: 'Maths', grades: [6, 7, 8, 9, 10, 11], sharePercentage: 80, status: 'Active', joinedDate: '2025-08-20' },
+  { id: 'tr-2', name: 'Dr. Sarah Connor', email: 'sarah.connor@winturn.edu', phone: '+94 71 222 3333', username: 'sarah.c', password: 'sarah123', subject: 'Science', grades: [6, 7, 8, 9, 10, 11], sharePercentage: 80, status: 'Active', joinedDate: '2025-08-15' },
+  { id: 'tr-3', name: 'Prof. Bruce Banner', email: 'bruce.banner@winturn.edu', phone: '+94 71 333 4444', username: 'bruce.b', password: 'bruce123', subject: 'English', grades: [6, 7, 8, 9, 10, 11], sharePercentage: 80, status: 'Active', joinedDate: '2025-11-15' },
+  { id: 'tr-4', name: 'Dr. Bruce Wayne', email: 'bruce.wayne@winturn.edu', phone: '+94 71 444 5555', username: 'bruce.w', password: 'batman123', subject: 'ICT', grades: [9, 10, 11], sharePercentage: 80, status: 'Active', joinedDate: '2025-12-01' }
 ];
 
 // Helper to seed payments & attendance

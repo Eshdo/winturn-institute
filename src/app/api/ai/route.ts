@@ -116,8 +116,8 @@ export async function GET(request: Request) {
         if (predicted < capMin) predicted = capMin;
         if (predicted > capMax) predicted = capMax;
 
-        // Project payroll based on 85% revenue share to teachers (15% institute cut)
-        const estimatedPayroll = Math.round(predicted * 0.85);
+        // Project payroll based on 80% revenue share to teachers (20% institute cut)
+        const estimatedPayroll = Math.round(predicted * 0.80);
 
         forecastedRevenue.push({
           month,

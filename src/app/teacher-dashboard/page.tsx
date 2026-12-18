@@ -278,7 +278,7 @@ export default function TeacherDashboardPage() {
         <div style={{ display: 'flex', gap: '1.5rem' }}>
           <div style={{ textAlign: 'center', background: 'rgba(255,255,255,0.03)', padding: '0.5rem 1rem', borderRadius: '10px', border: '1px solid var(--glass-border)' }}>
             <span style={{ fontSize: '0.65rem', textTransform: 'uppercase', color: 'var(--text-muted)' }}>Institute Cut</span>
-            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--color-secondary)' }}>15%</div>
+            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--color-secondary)' }}>{100 - (teacher.sharePercentage ?? 80)}%</div>
           </div>
           <div style={{ textAlign: 'center', background: 'rgba(255,255,255,0.03)', padding: '0.5rem 1rem', borderRadius: '10px', border: '1px solid var(--glass-border)' }}>
             <span style={{ fontSize: '0.65rem', textTransform: 'uppercase', color: 'var(--text-muted)' }}>Your Revenue Share</span>

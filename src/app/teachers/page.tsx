@@ -145,7 +145,7 @@ export default function TeachersPage() {
   const [tSubject, setTSubject] = useState('Maths');
   const [tGrades, setTGrades] = useState<number[]>([]);
   const [tTeachesOlRevision, setTTeachesOlRevision] = useState(false);
-  const [tShare, setTShare] = useState(85); // 85% by default
+  const [tShare, setTShare] = useState(80); // 80% by default (20% institute cut)
   const [tStatus, setTStatus] = useState<'Active' | 'Inactive'>('Active');
   const [editId, setEditId] = useState<string | null>(null);
   
@@ -332,7 +332,7 @@ export default function TeachersPage() {
     let totalComm = 0;
     let totalNet = 0;
 
-    const shareFactor = (teacher?.sharePercentage || 85) / 100;
+    const shareFactor = (teacher?.sharePercentage ?? 80) / 100;
 
     const classesBreakdown = categories.map((cat: any) => {
       const classPayments = paymentsWithGrades.filter((p: any) => p.grade === cat);
@@ -469,7 +469,7 @@ export default function TeachersPage() {
         { name: 'Paid Students', w: 100, align: 'center' },
         { name: 'Class fee', w: 90, align: 'center' },
         { name: 'Income', w: 100, align: 'center' },
-        { name: 'Commision (15%)', w: 120, align: 'center' },
+        { name: `Commission (${Math.round((1 - shareFactor) * 100)}%)`, w: 120, align: 'center' },
         { name: 'Payment', w: 100, align: 'center' }
       ];
 
@@ -685,7 +685,7 @@ export default function TeachersPage() {
     if (!teacher) return;
     const formattedPhone = teacher.phone.replace(/[^0-9]/g, '');
 
-    const messageText = `Dear ${teacher.name},\n\nPlease find your official WinTurn Paysheet for the month of ${month} attached.\n\n*Earnings Summary:*\n- Subject: ${teacher.subject}\n- Gross Payout (85%): RS. ${grossAmount.toLocaleString()}\n- Advanced money deducted: RS. ${advancedMoney.toLocaleString()}\n- Paper print cost deducted: RS. ${paperPrintCost.toLocaleString()}\n- *Final Net Payout:* RS. ${finalAmount.toLocaleString()}\n\n*Special Notes:* ${customConditions || 'None.'}\n\nPlease check the downloaded paysheet JPG image for a detailed grade-by-grade student list breakdown and HOI signature.\n\nThank you,\nWinTurn Institute Sri Lanka.`;
+    const messageText = `Dear ${teacher.name},\n\nPlease find your official WinTurn Paysheet for the month of ${month} attached.\n\n*Earnings Summary:*\n- Subject: ${teacher.subject}\n- Gross Payout (${teacher.sharePercentage ?? 80}%): RS. ${grossAmount.toLocaleString()}\n- Advanced money deducted: RS. ${advancedMoney.toLocaleString()}\n- Paper print cost deducted: RS. ${paperPrintCost.toLocaleString()}\n- *Final Net Payout:* RS. ${finalAmount.toLocaleString()}\n\n*Special Notes:* ${customConditions || 'None.'}\n\nPlease check the downloaded paysheet JPG image for a detailed grade-by-grade student list breakdown and HOI signature.\n\nThank you,\nWinTurn Institute Sri Lanka.`;
 
     const whatsappUrl = `https://api.whatsapp.com/send?phone=${formattedPhone}&text=${encodeURIComponent(messageText)}`;
     window.open(whatsappUrl, '_blank');
@@ -795,7 +795,7 @@ export default function TeachersPage() {
     setTSubject('Maths');
     setTGrades([6, 7, 8]);
     setTTeachesOlRevision(false);
-    setTShare(85);
+    setTShare(80);
     setTStatus('Active');
     setShowTeacherModal(true);
   };
@@ -1364,7 +1364,7 @@ export default function TeachersPage() {
                         <th>Subject</th>
                         <th>Grades Taught</th>
                         <th>Paid Student Count</th>
-                        <th>Calculated Payout Share (85%)</th>
+                        <th>Calculated Payout Share (80%)</th>
                         <th style={{ textAlign: 'right' }}>Clearance Action</th>
                       </tr>
                     </thead>
@@ -1585,7 +1585,7 @@ export default function TeachersPage() {
                     value={tShare}
                     onChange={(e) => setTShare(Number(e.target.value))}
                   />
-                  <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>Default is 85% (Institute keeps 15%)</span>
+                  <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>Default is 80% (Institute keeps 20%)</span>
                 </div>
               </div>
 
@@ -1874,7 +1874,7 @@ export default function TeachersPage() {
                       <th style={{ padding: '0.5rem', border: '1px solid #000000', fontWeight: 700 }}>Paid Students</th>
                       <th style={{ padding: '0.5rem', border: '1px solid #000000', fontWeight: 700 }}>Class fee</th>
                       <th style={{ padding: '0.5rem', border: '1px solid #000000', fontWeight: 700 }}>Income</th>
-                      <th style={{ padding: '0.5rem', border: '1px solid #000000', fontWeight: 700 }}>Commision (15%)</th>
+                      <th style={{ padding: '0.5rem', border: '1px solid #000000', fontWeight: 700 }}>Commission ({100 - (paysheetData.teacher?.sharePercentage ?? 80)}%)</th>
                       <th style={{ padding: '0.5rem', border: '1px solid #000000', fontWeight: 700 }}>Payment</th>
                     </tr>
                   </thead>
@@ -1898,7 +1898,7 @@ export default function TeachersPage() {
                       let totalComm = 0;
                       let totalNet = 0;
 
-                      const shareFactor = (paysheetData.teacher?.sharePercentage || 85) / 100;
+                      const shareFactor = (paysheetData.teacher?.sharePercentage ?? 80) / 100;
 
                       const rows = categories.map((cat: any) => {
                         const classPayments = paymentsWithGrades.filter((p: any) => p.grade === cat);
